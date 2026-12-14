@@ -1,0 +1,7 @@
+# The active settings file belongs outside the project. Ignore accidental copies.
+settings.toml
+settings.local.toml
+.env
+.env.*
+.venv/
+__pycache__/

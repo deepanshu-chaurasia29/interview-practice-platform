@@ -1,0 +1,88 @@
+{
+  "title": "Prepbit ATS review v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "criteria",
+    "edits",
+    "questions_for_candidate"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "ats-review-v1"
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parseability",
+        "sections",
+        "evidence",
+        "clarity",
+        "job_alignment"
+      ],
+      "properties": {
+        "parseability": {
+          "$ref": "#/$defs/criterion"
+        },
+        "sections": {
+          "$ref": "#/$defs/criterion"
+        },
+        "evidence": {
+          "$ref": "#/$defs/criterion"
+        },
+        "clarity": {
+          "$ref": "#/$defs/criterion"
+        },
+        "job_alignment": {
+          "$ref": "#/$defs/criterion"
+        }
+      }
+    },
+    "edits": {
+      "type": "array",
+      "maxItems": 0,
+      "items": { "type": "object" }
+    },
+    "questions_for_candidate": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rating",
+        "reason",
+        "basis_ids"
+      ],
+      "properties": {
+        "rating": {
+          "anyOf": [
+            { "type": "integer", "enum": [0, 1, 2] },
+            { "type": "null" }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

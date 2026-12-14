@@ -1,0 +1,52 @@
+# Copy this template to the private location in backend/files/config/README.md.
+# Fill blank fields in the private copy. Use absolute paths for local storage.
+
+[server]
+listen_origin = "http://127.0.0.1:8000"
+dev_ui_origin = "http://127.0.0.1:5173"
+
+[storage]
+sqlite_path = ""
+assets_dir = ""
+history_days = 30
+retry_input_hours = 24
+
+[sarvam]
+account_ref = ""  # A private operator-chosen label for this provider account
+api_key = ""
+base_url = "https://api.sarvam.ai"
+chat_model = "sarvam-105b"
+speech_model = "saaras:v4"
+speech_language = "en-IN"
+document_ocr_enabled = true
+
+[azure_speech]
+account_ref = ""  # A label for this Azure Speech resource
+key = ""
+region = ""  # Copy the resource's region from Azure
+endpoint_template = "https://{region}.tts.speech.microsoft.com"
+default_voice = "serena"
+audio_format = "riff-24khz-16bit-mono-pcm"
+
+[azure_speech.voices.serena]
+label = "Serena Multilingual · Female"
+locale = "en-US"
+voice_id = "en-US-SerenaMultilingualNeural"
+
+[azure_speech.voices.phoebe]
+label = "Phoebe Multilingual · Female"
+locale = "en-US"
+voice_id = "en-US-PhoebeMultilingualNeural"
+
+[azure_speech.voices.adam]
+label = "Adam Multilingual · Male"
+locale = "en-US"
+voice_id = "en-US-AdamMultilingualNeural"
+
+[limits]
+worker_concurrency = 1
+provider_timeout_seconds = 60
+max_job_attempts = 3
+max_take_seconds = 300
+chat_input_token_budget = 16000
+chat_output_token_budget = 3000
